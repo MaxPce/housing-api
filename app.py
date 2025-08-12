@@ -1,6 +1,7 @@
 from flask import Flask,request,jsonify
 from flask_sqlalchemy import SQLAlchemy
 from flask_marshmallow import Marshmallow
+from decouple import config
 
 import joblib
 import numpy as np
@@ -14,7 +15,7 @@ app = Flask(__name__)
 
 #### CONFIGURACION DE SQLALCHEMY ####
 app.app_context().push()
-app.config['SQLALCHEMY_DATABASE_URI'] = 'postgresql://admg4:6ieUmD4KRadhjcRNjGF1uGoSKe3jSA8Q@dpg-d2d9j93e5dus73foas7g-a.oregon-postgres.render.com/mlg4_q2f4'
+app.config['SQLALCHEMY_DATABASE_URI'] = config('DATABASE_URL')
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
 ## CREAMOS LA TABLA HOUSING
@@ -142,5 +143,7 @@ def delete_data(id):
     
     return jsonify(context), 200
 
-app.run(debug=True)
+if __name__ == '__main__':
+    app.run()
+
            
